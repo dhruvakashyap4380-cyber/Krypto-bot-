@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-bg: #0B0E14;
+  --color-brand-header: #131722;
+  --color-brand-border: #1F2229;
+  --color-brand-text: #E0E0E0;
+  --color-brand-muted: #8E9299;
+  --color-brand-accent: #3B82F6;
+  --color-brand-success: #10B981;
+  --color-brand-danger: #F43F5E;
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-brand-border);
+  border-radius: 4px;
+}
+
+.panel {
+  background-color: var(--color-brand-bg);
+  border-color: var(--color-brand-border);
+}
+
+.header-bg {
+  background-color: var(--color-brand-header);
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.tag-blue {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3B82F6;
+}
+
+.tag-green {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+.tag-red {
+  background: rgba(244, 63, 94, 0.1);
+  color: #F43F5E;
+}
+
+.indicator-card {
+  background: var(--color-brand-header);
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid var(--color-brand-accent);
+  margin-bottom: 12px;
+}
+
+.pair-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+  transition: all 0.2s ease;
+}
+
+.pair-row:hover {
+  background: var(--color-brand-header);
+}
+
+.pair-row.active {
+  background: var(--color-brand-header);
+  border-color: var(--color-brand-accent);
+}
