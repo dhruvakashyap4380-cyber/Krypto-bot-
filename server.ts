@@ -26,6 +26,33 @@ async function startServer() {
     }
   });
 
+  // Proxy for BingX API to avoid CORS
+  app.get("/api/bingx/klines", async (req, res) => {
+    try {
+      const { symbol, interval, limit } = req.query;
+      const response = await axios.get("https://open-api.bingx.com/openApi/spot/v2/market/kline", {
+        params: { symbol, interval, limit: limit || 100 },
+      });
+      // BingX returns { code: 0, data: [...] }
+      res.json(response.data.data || []);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/bingx/price", async (req, res) => {
+    try {
+      const { symbol } = req.query;
+      const response = await axios.get("https://open-api.bingx.com/openApi/spot/v1/market/ticker", {
+        params: { symbol },
+      });
+      // BingX returns last price in ticker
+      res.json({ price: response.data.data?.[0]?.lastPrice || 0 });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   app.get("/api/binance/price", async (req, res) => {
     try {
       const { symbol } = req.query;

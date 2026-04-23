@@ -38,6 +38,7 @@ export interface Trade {
   status: "OPEN" | "CLOSED";
   result?: "PROFIT" | "LOSS";
   profit?: number;
+  mode: "LIVE" | "DEMO";
 }
 
 export interface BotSettings {
@@ -56,5 +57,10 @@ export interface BotState {
   isRunning: boolean;
   dailyProfit: number;
   todayLosses: number;
+  consecutiveLosses: number;
   isLocked: boolean;
+  isDemoMode: boolean;
+  demoBalance: number;
+  demoTotalTrades: number;
+  demoWins: number;
 }

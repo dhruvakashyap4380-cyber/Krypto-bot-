@@ -14,6 +14,7 @@ export default function TradeHistory({ trades, minimal = false }: { trades: Trad
               <tr className="text-left border-b border-brand-border h-8">
                 <th className="font-bold text-[10px] text-brand-muted uppercase opacity-50">Time</th>
                 <th className="font-bold text-[10px] text-brand-muted uppercase opacity-50">Pair</th>
+                <th className="font-bold text-[10px] text-brand-muted uppercase opacity-50">Mode</th>
                 <th className="font-bold text-[10px] text-brand-muted uppercase opacity-50">Entry</th>
                 <th className="font-bold text-[10px] text-brand-muted uppercase opacity-50 text-right">Result</th>
               </tr>
@@ -21,13 +22,18 @@ export default function TradeHistory({ trades, minimal = false }: { trades: Trad
             <tbody className="divide-y divide-brand-border/30">
               {trades.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-8 text-center text-brand-muted italic opacity-50">No activity.</td>
+                  <td colSpan={5} className="py-8 text-center text-brand-muted italic opacity-50">No activity.</td>
                 </tr>
               ) : (
                 trades.map((trade) => (
                   <tr key={trade.id} className="h-10">
                     <td className="font-mono opacity-80">{format(trade.timestamp, 'HH:mm:ss')}</td>
                     <td className="font-bold text-brand-accent">{trade.symbol.replace('USDT', '')}</td>
+                    <td>
+                      <span className={`text-[9px] font-bold uppercase ${trade.mode === 'DEMO' ? 'text-brand-accent' : 'text-brand-success'}`}>
+                        {trade.mode}
+                      </span>
+                    </td>
                     <td className="font-mono">${trade.entryPrice.toFixed(2)}</td>
                     <td className="text-right">
                       {trade.status === 'OPEN' ? (
@@ -75,6 +81,7 @@ export default function TradeHistory({ trades, minimal = false }: { trades: Trad
             <thead>
               <tr className="bg-brand-border/30 border-b border-brand-border">
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-brand-muted">Trade ID</th>
+                <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-brand-muted">Mode</th>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-brand-muted">Pair</th>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-brand-muted">Side</th>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-brand-muted">Entry Price</th>
@@ -86,7 +93,7 @@ export default function TradeHistory({ trades, minimal = false }: { trades: Trad
             <tbody className="divide-y divide-brand-border/50">
               {trades.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-brand-muted italic">
+                  <td colSpan={8} className="px-6 py-12 text-center text-brand-muted italic">
                     No active trades recorded in this session.
                   </td>
                 </tr>
@@ -94,6 +101,11 @@ export default function TradeHistory({ trades, minimal = false }: { trades: Trad
                 trades.map((trade) => (
                   <tr key={trade.id} className="hover:bg-brand-border/20 transition-colors">
                     <td className="px-6 py-4 font-mono text-xs">{trade.id.slice(0, 8)}</td>
+                    <td className="px-6 py-4">
+                      <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${trade.mode === 'DEMO' ? 'bg-brand-accent/20 text-brand-accent border border-brand-accent/30' : 'bg-brand-success/20 text-brand-success border border-brand-success/30'}`}>
+                        {trade.mode}
+                      </span>
+                    </td>
                     <td className="px-6 py-4 font-bold text-sm text-brand-accent">{trade.symbol}</td>
                     <td className="px-6 py-4">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${trade.type === 'BUY' ? 'bg-brand-success/10 text-brand-success' : 'bg-brand-danger/10 text-brand-danger'}`}>
